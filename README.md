@@ -8,7 +8,15 @@ Find duplicate files and duplicate photos in your **personal OneDrive**, directl
 
 Works on Windows 11. Only small thumbnails are downloaded; your photos stay in the cloud.
 
-## Installation (one time)
+## Quick start: the .exe (no Python needed)
+
+1. Go to **Releases** (right side of the GitHub page) and download **OneDriveDuplicateFinder.exe**.
+2. Install **rclone** once (handles the secure Microsoft sign-in): right-click Start > **Terminal** and type `winget install Rclone.Rclone`. Alternatively, put `rclone.exe` from [rclone.org](https://rclone.org/downloads/) next to the .exe.
+3. Double-click **OneDriveDuplicateFinder.exe**. It opens straight in the folder picker; continue at step 2 of [Usage](#usage).
+
+Windows may show "Windows protected your PC" because the .exe is not code-signed. Click **More info** > **Run anyway**. If you prefer not to, use the Python version below: it does exactly the same.
+
+## Installation of the Python version (one time)
 
 1. **Download this tool.** On GitHub, click the green **Code** button > **Download ZIP**. Extract the ZIP to a folder, for example `Documents\OneDrive Duplicate Finder`.
 2. **Install Python.** Right-click Start > **Terminal** and type:
@@ -58,6 +66,10 @@ Extra options (add them after the command, or after `--pick` in a `.bat` file):
 | `--min-kb 100` | Ignore files smaller than 100 KB. |
 | `--remote name` | Use another rclone remote (if you have several). |
 | `--include-cloud` | Local mode: include online-only files (they will be downloaded). |
+
+## Building the .exe yourself
+
+Double-click **`build-exe.bat`** (Python required). The result is `dist\OneDriveDuplicateFinder.exe`. The .exe is not faster than the Python version; it just saves users from installing Python.
 
 ## Troubleshooting
 

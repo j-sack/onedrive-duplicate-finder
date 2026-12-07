@@ -401,6 +401,9 @@ def find_rclone():
     p = shutil.which("rclone")
     if p:
         return p
+    here = os.path.dirname(sys.executable if getattr(sys, "frozen", False) else os.path.abspath(__file__))
+    if os.path.isfile(os.path.join(here, "rclone.exe")):  # rclone.exe next to the tool also works
+        return os.path.join(here, "rclone.exe")
     base = os.environ.get("LOCALAPPDATA", "")
     pats = [os.path.join(base, "Microsoft", "WinGet", "Links", "rclone.exe"),
             os.path.join(base, "Microsoft", "WinGet", "Packages", "Rclone.Rclone*", "rclone-*", "rclone.exe"),
@@ -1169,6 +1172,8 @@ def main():
     ap.add_argument("--no-photos", action="store_true", help="only look for exact duplicates")
     ap.add_argument("--port", type=int, default=0, help="port for the results page (default: random)")
     ap.add_argument("--no-browser", action="store_true", help="don't open the browser automatically")
+    if FROZEN and len(sys.argv) == 1:
+        sys.argv.append("--pick")  # the .exe without arguments: online with folder picker
     a = ap.parse_args()
     threshold = max(0, min(12, a.sensitivity))
     cache = Cache(cache_path())
@@ -1274,5 +1279,14 @@ def main():
         print("\nStopped.")
 
 
+FROZEN = getattr(sys, "frozen", False)
+
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        if FROZEN:  # keep the console window open so messages can be read
+            try:
+                input("\nPress Enter to close this window.")
+            except (EOFError, KeyboardInterrupt):
+                pass
